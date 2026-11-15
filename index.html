@@ -3,709 +3,522 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reece Mitchell - CV</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Reece Mitchell — Data Engineer</title>
+<meta name="description" content="Reece Mitchell, Data Engineer in Manchester, UK. BigQuery, GCP, Python, FastAPI, React.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+    :root {
+        --bg: #f4f3ef;
+        --surface: #ffffff;
+        --ink: #16181d;
+        --ink-2: #464b55;
+        --ink-3: #7b808a;
+        --line: #e6e4de;
+        --accent: #0f6e6a;
+        --accent-soft: #e5f1ef;
+        --chip: #f3f2ee;
+        --shadow: 0 1px 2px rgba(20, 20, 20, .04), 0 12px 40px rgba(20, 20, 20, .06);
     }
-	
-	.cv-latest-link {
-			margin-top: 10px; /* adds vertical spacing */
-			font-size: 0.75em; /* slightly smaller than main text if needed */
-		}
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+            --bg: #0f1113;
+            --surface: #171a1d;
+            --ink: #eceae5;
+            --ink-2: #b4b7bc;
+            --ink-3: #82868d;
+            --line: #2a2e33;
+            --accent: #5cc5b8;
+            --accent-soft: #19302d;
+            --chip: #1f2327;
+            --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 40px rgba(0, 0, 0, .35);
+        }
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-        font-family: 'Inter', sans-serif;
-        background: linear-gradient(3deg, #0c7c9e 0%, #478baa 100%);
-        color: #1c1c1c;
-        padding: 40px 40px;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        padding: 56px 24px;
     }
-    .container {
-        max-width: 1000px;
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .page {
+        max-width: 1040px;
         margin: 0 auto;
-        padding: 24px;
-        background-color: #ffffff;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        border-radius: 16px;
-        position: relative;
-    }
-    .header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        margin-bottom: 12px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
     }
 
-    .separator {
-        display: flex;
+    /* ---------- Header ---------- */
+    .hero {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 28px;
         align-items: center;
-        justify-content: center;
-        margin-bottom: 6px;
+        padding: 44px 48px 36px;
+        border-bottom: 1px solid var(--line);
     }
-
-    .header-line {
-        flex: 1;
-        height: 2px;
-        background-color: #328b8b;
-        margin: 0 15px;
-    }
-
-    .header-dot {
-        /* Adjusted width/height to make room for the 2px border */
-        width: 12px;
-        height: 12px;
-        /* Removed fill color */
-        background-color: transparent; 
-        /* Added the border */
-        border: 3px solid #328b8b;
-        border-radius: 80%;
-        margin: 0 0px;
-    }
-
-
-    .header-left {
-        flex: 1;
-    }
-    .header-right {
-        margin-left: 30px;
-    }
-    .profile-image {
-        width: 140px;
-        height: 140px;
+    .avatar {
+        width: 104px;
+        height: 104px;
         border-radius: 50%;
         object-fit: cover;
-        border: 3px solid #328b8b;
-        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        border: 1px solid var(--line);
     }
     h1 {
-        font-size: 42px;
-        font-weight: 700;
-        margin-bottom: 8px;
-        color: #1c1c1c;
+        font-family: 'Instrument Serif', Georgia, serif;
+        font-weight: 400;
+        font-size: 52px;
+        line-height: 1;
         letter-spacing: -0.5px;
     }
-    .tagline {
+    .role {
+        margin-top: 10px;
         font-size: 16px;
-        color: #328b8b;
-        font-weight: 600;
-        margin-bottom: 15px;
+        color: var(--ink-2);
     }
-    .contact {
-        font-size: 14px;
-        color: #555;
-        line-height: 1.6;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        align-items: center;
-    }
-    .contact-item {
+    .role b { color: var(--accent); font-weight: 600; }
+    .actions { display: flex; gap: 8px; align-self: start; }
+    .btn {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-    }
-    a {
-        color: #328b8b;
-        text-decoration: none;
+        gap: 7px;
+        font: inherit;
+        font-size: 13px;
         font-weight: 500;
-        transition: color 0.3s;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 7px 14px;
+        cursor: pointer;
+        transition: border-color .15s, background .15s;
     }
-    a:hover {
-        color: #764ba2;
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn svg { width: 15px; height: 15px; }
+
+    .cv-latest-link {
+        display: none;
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--ink-3);
     }
-    h2 {
-        font-size: 24px;
-        font-weight: 700;
-        margin-top: 25px;
-        margin-bottom: 20px;
-        color: #328b8b;
-        display: flex;
-        align-items: center;
+
+    /* ---------- Layout ---------- */
+    .body {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+    }
+    aside {
+        padding: 36px 32px 40px 48px;
+        border-right: 1px solid var(--line);
+    }
+    main { padding: 36px 48px 44px 40px; }
+    main, aside, .hero > div { min-width: 0; }
+
+    .label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .12em;
         text-transform: uppercase;
-        letter-spacing: 1px;
-        font-size: 18px;
+        color: var(--ink-3);
+        margin-bottom: 14px;
     }
-    h2::before {
+    aside section + section { margin-top: 32px; }
+    main section + section { margin-top: 40px; }
+
+    /* Contact */
+    .contact { list-style: none; display: grid; gap: 10px; font-size: 14px; }
+    .contact li { display: flex; align-items: center; gap: 10px; color: var(--ink-2); min-width: 0; }
+    .contact li span, .contact li a { overflow-wrap: anywhere; }
+    .contact svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--ink-3); }
+
+    /* Skills */
+    .skill-group + .skill-group { margin-top: 16px; }
+    .skill-group h4 {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--ink);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chips span {
+        font-size: 12px;
+        line-height: 1;
+        padding: 6px 9px;
+        border-radius: 6px;
+        background: var(--chip);
+        border: 1px solid var(--line);
+        color: var(--ink-2);
+    }
+
+    .interests { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--ink-2); }
+
+    /* Summary */
+    .summary { font-size: 16px; color: var(--ink-2); max-width: 62ch; }
+
+    /* Timeline */
+    .timeline { position: relative; }
+    .org { position: relative; padding-left: 26px; }
+    .org + .org { margin-top: 30px; }
+    .org::before {
         content: "";
-        width: 4px;
-        height: 24px;
-        background: linear-gradient(135deg, #328b8b 0%, #764ba2 100%);
-        margin-right: 12px;
-        border-radius: 2px;
+        position: absolute;
+        left: 4px; top: 12px; bottom: -30px;
+        width: 1px;
+        background: var(--line);
     }
-    .job-header {
+    .org:last-child::before { bottom: 0; }
+    .org::after {
+        content: "";
+        position: absolute;
+        left: 0; top: 6px;
+        width: 9px; height: 9px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--accent);
+    }
+    .org-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+    }
+    .org-name { font-size: 17px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+    .org-name a { color: inherit; }
+    .org-meta { font-size: 13px; color: var(--ink-3); }
+
+    .position { margin-top: 14px; }
+    .pos-head {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        margin-top: 20px;
-        margin-bottom: 5px;
-    }
-    h3 {
-        font-size: 18px;
-        font-weight: 600;
-        color: #1c1c1c;
-        flex: 1;
-    }
-    .date {
-        font-size: 13px;
-        color: #888;
-        font-weight: 500;
-        white-space: nowrap;
-        margin-left: 15px;
-    }
-    .company-location {
-        font-size: 14px;
-        color: #328b8b;
-        margin-bottom: 10px;
-        font-weight: 500;
-    }
-    .company-location.with-logo {
-        display: flex;
-        align-items: center;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 2px 16px;
     }
-    .company-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-    }
-    .company-logo {
-        display: block;
-        width: auto;
-        height: 16px;
-        object-fit: contain;
-    }
-    p, li {
-        font-size: 14px;
-        line-height: 1.7;
-        margin: 6px 0;
-        color: #444;
-    }
-    ul {
-        margin: 10px 0 20px 20px;
-        padding: 0;
-    }
-    li {
-        margin-bottom: 8px;
-        position: relative;
-        padding-left: 5px;
-    }
-    li strong {
-        color: #1c1c1c;
-        font-weight: 600;
-    }
-    .section {
-        margin-bottom: 15px;
-    }
-    .skills-container {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, max-content));
-        gap: 8px;
-        margin-top: 10px;
-        align-items: start;
-    }
-    .skill-category {
-        --skill-accent: #328b8b;
-        --skill-bg: #f7fbfb;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        max-width: 100%;
-        width: fit-content;
-        background: var(--skill-bg);
-        padding: 8px 9px;
-        border-radius: 6px;
-        border: 1px solid rgba(28, 28, 28, 0.12);
-        gap: 7px;
-        transition: all 0.2s;
-    }
-    .skill-category:nth-child(2) {
-        --skill-accent: #6f5fc7;
-        --skill-bg: #f8f7ff;
-    }
-    .skill-category:nth-child(3) {
-        --skill-accent: #2d79a8;
-        --skill-bg: #f5fafd;
-    }
-    .skill-category:nth-child(4) {
-        --skill-accent: #c17622;
-        --skill-bg: #fff9f2;
-    }
-    .skill-category:nth-child(5) {
-        --skill-accent: #5c7f31;
-        --skill-bg: #f7fbf2;
-    }
-    .skill-category:hover {
-        border-color: var(--skill-accent);
-        box-shadow: 0 2px 8px rgba(28, 28, 28, 0.12);
-    }
-    .skill-category-title {
-        font-size: 12px;
-        line-height: 1.1;
-        margin: 0;
-        font-weight: 600;
-        color: var(--skill-accent);
-        text-transform: uppercase;
-        letter-spacing: 0.35px;
-        padding-bottom: 4px;
-        border-bottom: 1px solid rgba(28, 28, 28, 0.12);
-        width: 100%;
-        white-space: nowrap;
-    }
-    .skill-tags {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 4px;
-    }
+    .pos-title { font-size: 15px; font-weight: 600; color: var(--accent); }
+    .dates { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .position ul { margin-top: 8px; padding-left: 18px; color: var(--ink-2); }
+    .position li { margin: 5px 0; padding-left: 2px; }
+    .position li::marker { color: var(--ink-3); }
+    .position li strong { color: var(--ink); font-weight: 600; }
 
-    .skill-tags span {
-        background: rgba(255, 255, 255, 0.72);
-        border: 1px solid rgba(28, 28, 28, 0.1);
-        border-radius: 5px;
-        padding: 2px 5px;
-        font-size: 12px;
-        line-height: 1.2;
-        color: #343a40;
-    }
-    .skills span, .hobbies span {
-        background: #f8f9fc;
-        color: #444;
-        padding: 3px 9px;
-        border-radius: 10px;
+    /* Education */
+    .edu { display: grid; gap: 22px; }
+    .edu-item .pos-head { margin-bottom: 2px; }
+    .edu-item h3 { font-size: 16px; font-weight: 600; }
+    .edu-sub { font-size: 14px; color: var(--ink-2); }
+    .grade {
+        display: inline-block;
+        margin-left: 6px;
         font-size: 12px;
         font-weight: 500;
-        transition: all 0.2s;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
     }
-    .skills span:hover, .hobbies span:hover {
-        background: linear-gradient(135deg, #328b8b 0%, #764ba2 100%);
-        color: white;
-        transform: translateY(-1px);
-    }
-    .hobbies {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 15px;
-    }
-    .hobbies a {
-        text-decoration: none;
-        color: inherit;
-    }
-    .education-item {
-        margin-bottom: 20px;
+    .edu-item p { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+    .edu-item p strong { color: var(--ink); font-weight: 600; }
+
+    footer {
+        max-width: 1040px;
+        margin: 18px auto 0;
+        text-align: center;
+        font-size: 12px;
+        color: var(--ink-3);
     }
 
-    @media screen and (max-width: 640px) {
-        body {
-            background: #ffffff;
-            padding: 0;
-        }
-
-        .container {
-            width: 100%;
-            max-width: none;
-            min-height: 100vh;
-            margin: 0;
-            padding: 18px;
-            border-radius: 0;
-            box-shadow: none;
-        }
+    /* ---------- Responsive ---------- */
+    @media screen and (max-width: 860px) {
+        .body { grid-template-columns: minmax(0, 1fr); }
+        aside { border-right: 0; border-bottom: 1px solid var(--line); padding: 32px; order: 2; }
+        main { padding: 32px; order: 1; }
+        aside { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px; }
+        aside section + section { margin-top: 0; }
+        .hero { padding: 36px 32px 28px; }
+    }
+    @media screen and (max-width: 600px) {
+        body { padding: 0; }
+        .page { border-radius: 0; border: 0; box-shadow: none; }
+        .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 32px 16px 24px; }
+        .avatar { width: 84px; height: 84px; }
+        h1 { font-size: 42px; }
+        .actions { order: 3; }
+        main, aside { padding: 28px 16px; }
+        footer { padding: 0 16px 24px; }
     }
 
-
-
+    /* ---------- Print (A4) ---------- */
     @media print {
-        @page {
-            size: A4;
-            margin: 0.5in;
+        @page { size: A4; margin: 10mm 12mm; }
+        :root {
+            --bg: #fff; --surface: #fff; --ink: #111; --ink-2: #333; --ink-3: #666;
+            --line: #ddd; --accent: #0f6e6a; --accent-soft: #e5f1ef; --chip: #f4f4f2;
         }
-        
-        body {
-            background: white;
-            padding: 0;
-            margin: 0;
-            width: 100%;
-            transform: scale(1);
-            transform-origin: top left;
-        }
-        
-        .container {
-            box-shadow: none;
-            padding: 0;
-            max-width: 100%;
-            margin: 0;
-            border-radius: 0;
-            width: 100%;
-        }
-        
-        .profile-image {
-            box-shadow: none;
-            width: 100px;
-            height: 100px;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-        
-        h1 {
-            font-size: 32px;
-        }
-        
-        .tagline {
-            font-size: 14px;
-        }
-        
-        .contact {
-            font-size: 12px;
-        }
-        
-        h2 {
-            font-size: 16px;
-            margin-top: 18px;
-            margin-bottom: 12px;
-        }
-        
-        h2::before {
-            width: 3px;
-            height: 18px;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-        
-        h3 {
-            font-size: 15px;
-        }
-        
-        .date, .company-location {
-            font-size: 12px;
-        }
-        .company-logo {
-            height: 13px;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-        
-        p, li {
-            font-size: 12px;
-            line-height: 1.5;
-        }
-        
-        .header-line, .header-dot {
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-        
-        .skill-category {
-            box-shadow: none;
-            padding: 3px 8px;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-        
-        .skill-category-title {
-            font-size: 12px;
-        }
-        
-        .skill-tags {
-            font-size: 11px;
-        }
-        
-        .skills span, .hobbies span {
-            font-size: 11px;
-            padding: 2px 7px;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-        
-        .skills span:hover, .hobbies span:hover {
-            transform: none;
-            background: #f8f9fc;
-            color: #444;
-        }
-        
-        a {
-            text-decoration: underline;
-        }
-        
-        /* Prevent page breaks in the middle of content */
-        .job-header, .education-item, .section {
-            page-break-inside: avoid;
-        }
-        
-        h2 {
-            page-break-after: avoid;
-        }
-        
-        ul {
-            margin: 8px 0 15px 20px;
-        }
-        
-        li {
-            margin-bottom: 6px;
-        }
-        
-        /* Ensure all colors print */
-        * {
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-		
-		
-		
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { padding: 0; font-size: 10.5px; line-height: 1.45; background: #fff; }
+        .page { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+        .actions, footer, .cv-latest-link { display: none !important; }
+        .hero { padding: 0 0 14px; gap: 18px; }
+        .avatar { width: 68px; height: 68px; }
+        h1 { font-size: 34px; }
+        .role { font-size: 12px; margin-top: 6px; }
+        .body { grid-template-columns: 190px minmax(0, 1fr); }
+        aside { padding: 16px 18px 0 0; }
+        main { padding: 16px 0 0 20px; }
+        .label { margin-bottom: 8px; font-size: 9px; }
+        aside section + section { margin-top: 18px; }
+        main section + section { margin-top: 16px; }
+        .contact { font-size: 10px; gap: 6px; }
+        .contact svg { width: 12px; height: 12px; }
+        .chips span { font-size: 9px; padding: 4px 6px; }
+        .skill-group + .skill-group { margin-top: 10px; }
+        .skill-group h4 { font-size: 10px; margin-bottom: 5px; }
+        .interests { font-size: 10px; }
+        .summary { font-size: 11px; }
+        .org-name { font-size: 12.5px; }
+        .org + .org { margin-top: 16px; }
+        .org::before { bottom: -16px; }
+        .position { margin-top: 8px; break-inside: avoid; }
+        .pos-title { font-size: 11px; }
+        .dates, .org-meta { font-size: 9.5px; }
+        .position ul { margin-top: 4px; }
+        .position li { margin: 2px 0; }
+        .edu { gap: 12px; }
+        .edu-item { break-inside: avoid; }
+        main section:last-child { break-inside: avoid; }
+        .edu-item h3 { font-size: 11.5px; }
+        .edu-sub, .edu-item p { font-size: 10px; }
+        .edu-item p { margin-top: 4px; }
+        .grade { font-size: 9px; padding: 1px 6px; }
+        .summary { max-width: none; }
+        a { color: inherit; }
     }
-
 </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="header">
-        <div class="header-left">
+<div class="page">
+    <header class="hero">
+        <img src="https://github.com/Reece4000.png" alt="Reece Mitchell" class="avatar">
+        <div>
             <h1>Reece Mitchell</h1>
-            <p class="tagline">Data Engineer | MSc Computer Science</p>
-            <div class="contact">
-                <span class="contact-item">📧 Reecemitchell213@gmail.com</span>
-                <span class="contact-item">📱 07990 072531</span>
-                <span class="contact-item">📍 Manchester, UK</span>
-                <span class="contact-item">
-                    <a href="https://www.linkedin.com/in/reece-mitchell-5179a5107/" style="display: inline-flex; align-items: center; gap: 4px;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                        LinkedIn
-                    </a>
-                </span>
-                <span class="contact-item">
-                    <a href="https://github.com/Reece4000" style="display: inline-flex; align-items: center; gap: 4px;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                        GitHub
-                    </a>
-                </span>
-            </div>
-				<!-- Latest CV link -->
-			<div id="cv-latest-link" class="cv-latest-link" style="display: none;">
-				The most recent version of this document is hosted on 
-				<a href="https://reece4000.github.io/" target="_blank">GitHub Pages</a>.
-			</div>
-
+            <p class="role"><b>Data Engineer</b> · MSc Computer Science · Manchester, UK</p>
+            <p id="cv-latest-link" class="cv-latest-link">
+                The latest version of this CV is at <a href="https://reece4000.github.io/">reece4000.github.io</a>
+            </p>
         </div>
-
-        <div class="header-right">
-            <img src="https://github.com/Reece4000.png" alt="Reece Mitchell" class="profile-image">
+        <div class="actions">
+            <button class="btn" onclick="window.print()" aria-label="Download as PDF">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+                PDF
+            </button>
         </div>
-		
-		
+    </header>
 
-    </div>
+    <div class="body">
+        <aside>
+            <section>
+                <p class="label">Contact</p>
+                <ul class="contact">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                        <a href="mailto:Reecemitchell213@gmail.com">Reecemitchell213@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+                        <a href="tel:+447990072531">07990 072531</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                        <span>Manchester, UK</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        <a href="https://www.linkedin.com/in/reece-mitchell-5179a5107/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        <a href="https://github.com/Reece4000" target="_blank" rel="noopener noreferrer">github.com/Reece4000</a>
+                    </li>
+                </ul>
+            </section>
 
-    <!-- Separator -->
-    <div class="separator">
-        <div class="header-line"></div>
-        <div class="header-dot"></div>
-        <div class="header-line"></div>
-    </div>
-
-    <div class="section">
-        <h2>Professional Experience</h2>
-
-        <div class="job-header">
-            <h3>Data Engineer</h3>
-            <span class="date">March 2026 - Present</span>
-        </div>
-        <p class="company-location with-logo">
-            <a class="company-link" href="https://skyri.se/" target="_blank" rel="noopener noreferrer">
-                <img src="https://skyri.se/_next/image?q=75&amp;url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fgmfkj88n%2Fproduction%2F31259a2ad3f22f994ea9ebf7f9d7dee1846ea454-183x45.png%3Fauto%3Dformat&amp;w=384" alt="Skyrise logo" class="company-logo">
-                <span>Skyrise Intelligence</span>
-            </a>
-            <span>• Manchester / Remote</span>
-        </p>
-        <ul>
-            <li><strong>Develop and maintain core internal reporting tools built with React and FastAPI</strong>, supporting operational reporting and data access across the business.</li>
-            <li><strong>Work daily across GCP, BigQuery, and Cloud Run</strong> to support analytics workflows, service deployments, and production reporting functionality.</li>
-            <li><strong>Build and operate ingestion jobs</strong> that integrate internal and external data sources into cloud-hosted reporting and analysis pipelines.</li>
-            <li><strong>Maintain CI/CD processes for reporting applications and cloud services</strong>, improving release consistency and deployment reliability.</li>
-        </ul>
-        
-        <div class="job-header">
-            <h3>Data & BI Engineer</h3>
-            <span class="date">September 2023 - March 2026</span>
-        </div>
-        <p class="company-location">Carramore International Limited • Holmfirth, West Yorkshire / Remote</p>
-
-        <ul>
-            <li><strong>Built an internal BI portal using Python and FastAPI</strong> that delivers SQL-based reports and data visualisations to all departments.</li>
-            <li><strong>Rebuilt key valuation reports from scratch</strong>, yielding significant improvements in runtime performance and reporting accuracy.</li>
-            <li><strong>Automated legacy ERP workflows using various scripting technologies</strong>, reducing manual work across several business processes.</li>
-            <li><strong>Developed and maintained ETL processes</strong> connecting the ERP system with external platforms via RESTful and SOAP APIs.</li>
-            <li><strong>Provided technical support for Microsoft ecosystem tools,</strong> troubleshooting data and application issues organisation-wide.</li>
-        </ul>
-
-        <div class="job-header">
-            <h3>Quotation Administrator</h3>
-            <span class="date">March 2019 - September 2023</span>
-        </div>
-        <p class="company-location">Carramore International Limited • Holmfirth, West Yorkshire / Remote</p>
-        <ul>
-            <li>Managed end-to-end quotation process for international research projects, delivering tailored product solutions to meet customer needs.</li>
-            <li>Provided exceptional customer service and employed diplomatic problem-solving skills to resolve issues efficiently.</li>
-        </ul>
-
-        <div class="job-header">
-            <h3>Nutritional Analyst</h3>
-            <span class="date">September 2011 - August 2015</span>
-        </div>
-        <p class="company-location">Microsearch Laboratories • Halifax, West Yorkshire</p>
-        <ul>
-            <li>Conducted fatty acid composition analysis utilising gas chromatography, ensuring precision and accuracy in laboratory testing.</li>
-            <li>Developed advanced data handling and analytical skills through processing complex laboratory datasets.</li>
-            <li>Maintained rigorous organisational standards and quality control protocols throughout all analytical procedures.</li>
-        </ul>
-    </div>
-
-    <div class="section">
-        <h2>Education</h2>
-        
-        <div class="education-item">
-            <div class="job-header">
-                <h3>MSc Computer Science</h3>
-                <span class="date">January 2022 - January 2025</span>
-            </div>
-            <p class="company-location">University of Bath • Distance Learning • Merit (74.2%)</p>
-            <ul>
-                <li><strong>Key Projects:</strong> Hierarchical audio classification system, CNN-based facial age and gender prediction model, feedforward neural network implementation from scratch using NumPy</li>
-                <li><strong>Technical Skills:</strong> Python, Java, SQL, Haskell, C, machine learning, data structures, algorithms, software engineering</li>
-            </ul>
-        </div>
-
-        <div class="education-item">
-            <div class="job-header">
-                <h3>BSc (Hons) Human Biology</h3>
-                <span class="date">September 2015 - June 2018</span>
-            </div>
-            <p class="company-location">Loughborough University • First Class Honours (74.8%)</p>
-            <ul>
-                <li>Developed proficiency in statistical analysis and data visualisation for biological research, using SPSS and Excel.</li>
-                <li>Cultivated critical thinking, problem-solving, and presentation skills through research projects and academic coursework</li>
-                <li>Active member of the student road cycling club.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Technical Skills</h2>
-        <div class="skills-container">
-
-            <div class="skill-category">
-                <p class="skill-category-title">Frameworks</p>
-                <div class="skill-tags">
-                    <span>Qt</span>
-                    <span>JUCE</span>
-                    <span>React</span>
-                    <span>Svelte</span>
-                    <span>FastAPI</span>
-                    <span>Pydantic</span>
-                    <span>Jinja2</span>
-                    <span>REST APIs</span>
-                    <span>SOAP APIs</span>
+            <section>
+                <p class="label">Skills</p>
+                <div class="skill-group">
+                    <h4>Languages</h4>
+                    <div class="chips">
+                        <span>Python</span><span>SQL</span><span>T-SQL</span><span>TypeScript</span><span>C++</span><span>QML</span><span>HTML/CSS</span>
+                    </div>
                 </div>
-            </div>
-
-            <div class="skill-category">
-                <p class="skill-category-title">Automation/Tooling</p>
-                <div class="skill-tags">
-                    <span>PowerShell</span>
-                    <span>Bash</span>
-                    <span>VBA</span>
-                    <span>AHK</span>
-                    <span>Git</span>
-                    <span>GitHub Actions</span>
-                    <span>Docker</span>
-                    <span>CMake</span>
-                    <span>API Integration</span>
-                    <span>SSMS</span>
+                <div class="skill-group">
+                    <h4>Cloud &amp; Data</h4>
+                    <div class="chips">
+                        <span>GCP</span><span>BigQuery</span><span>Cloud Run</span><span>Cloud Scheduler</span><span>Cloud Logging</span><span>IAM</span><span>ETL/ELT</span><span>Data Modelling</span><span>Geospatial</span><span>Pandas</span><span>NumPy</span>
+                    </div>
                 </div>
-            </div>
-
-            <div class="skill-category">
-                <p class="skill-category-title">Cloud/Data</p>
-                <div class="skill-tags">
-                    <span>GCP</span>
-                    <span>BigQuery</span>
-                    <span>Cloud Run</span>
-                    <span>Cloud Scheduler</span>
-                    <span>Cloud Logging</span>
-                    <span>IAM</span>
-                    <span>Service Accounts</span>
-                    <span>CI/CD</span>
-                    <span>Pandas</span>
-                    <span>NumPy</span>
-                    <span>ETL/ELT</span>
+                <div class="skill-group">
+                    <h4>Frameworks</h4>
+                    <div class="chips">
+                        <span>FastAPI</span><span>React</span><span>Svelte</span><span>Pydantic</span><span>Jinja2</span><span>Qt</span><span>JUCE</span><span>REST</span><span>SOAP</span>
+                    </div>
                 </div>
-            </div>
-
-            <div class="skill-category">
-                <p class="skill-category-title">Languages</p>
-                <div class="skill-tags">
-                    <span>Python</span>
-                    <span>TypeScript</span>
-                    <span>SQL</span>
-                    <span>T-SQL</span>
-                    <span>C++</span>
-                    <span>QML</span>
-                    <span>HTML/CSS</span>
-                    <span>JSON</span>
-                    <span>XML</span>
+                <div class="skill-group">
+                    <h4>Tooling &amp; DevOps</h4>
+                    <div class="chips">
+                        <span>Git</span><span>GitHub Actions</span><span>CI/CD</span><span>Docker</span><span>CMake</span><span>Bash</span><span>PowerShell</span><span>SSMS</span><span>VBA</span><span>AHK</span>
+                    </div>
                 </div>
-            </div>
-
-            <div class="skill-category">
-                <p class="skill-category-title">AI</p>
-                <div class="skill-tags">
-                    <span>LLM APIs</span>
-                    <span>RAG</span>
-                    <span>Tool Calling</span>
-                    <span>Agent Workflows</span>
-                    <span>Prompt Engineering</span>
-                    <span>Vector Search</span>
-                    <span>Embeddings</span>
-                    <span>Structured Outputs</span>
+                <div class="skill-group">
+                    <h4>AI</h4>
+                    <div class="chips">
+                        <span>LLM APIs</span><span>RAG</span><span>Tool Calling</span><span>Agent Workflows</span><span>Embeddings</span><span>Vector Search</span><span>Structured Outputs</span>
+                    </div>
                 </div>
-            </div>
+            </section>
 
-        </div>
+            <section>
+                <p class="label">Interests</p>
+                <ul class="interests">
+                    <li>Cycling</li>
+                    <li>Running</li>
+                    <li>Bouldering</li>
+                    <li>Music technology</li>
+                    <li>Reading</li>
+                    <li><a href="https://lodoseq.com/" target="_blank" rel="noopener noreferrer">Lodo</a></li>
+                </ul>
+            </section>
+        </aside>
+
+        <main>
+            <section>
+                <p class="label">Profile</p>
+                <p class="summary">
+                    Data engineer building data infrastructure and internal products for audience intelligence, campaign planning and digital out-of-home advertising. I work across the full lifecycle, from BigQuery data models and ingestion pipelines to backend APIs, front-end integration and deployment, turning large, complex datasets into responsive tools for the people who use them.
+                </p>
+            </section>
+
+            <section>
+                <p class="label">Experience</p>
+                <div class="timeline">
+
+                    <div class="org">
+                        <div class="org-head">
+                            <span class="org-name"><a href="https://skyri.se/" target="_blank" rel="noopener noreferrer">Skyrise Intelligence</a></span>
+                            <span class="org-meta">Manchester · Hybrid</span>
+                        </div>
+                        <div class="position">
+                            <div class="pos-head">
+                                <span class="pos-title">Data Engineer</span>
+                                <span class="dates">Mar 2026 – Present</span>
+                            </div>
+                            <ul>
+                                <li><strong>Build data infrastructure and internal products</strong> supporting audience intelligence, campaign planning and digital out-of-home (DOOH) advertising.</li>
+                                <li><strong>Delivered a market insights platform</strong> for exploring trends and building target audiences, and a <strong>DOOH inventory tool</strong> with geospatial exploration and programmatic activation.</li>
+                                <li><strong>Own the full product lifecycle</strong>: data modelling, system design, backend implementation, front-end integration and deployment.</li>
+                                <li><strong>Design BigQuery data models and pipelines</strong> that turn large, complex datasets into responsive tools for internal users.</li>
+                                <li><strong>Contribute to the wider data platform</strong> through ingestion pipelines, warehouse modelling, API-facing data services and performance improvements to operational datasets.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="org">
+                        <div class="org-head">
+                            <span class="org-name">Carramore International Limited</span>
+                            <span class="org-meta">Holmfirth, West Yorkshire · Hybrid</span>
+                        </div>
+                        <div class="position">
+                            <div class="pos-head">
+                                <span class="pos-title">Data Engineer</span>
+                                <span class="dates">Sep 2023 – Mar 2026</span>
+                            </div>
+                            <ul>
+                                <li><strong>Designed and built an internal web platform</strong> covering BI, order tracking, workflow automation, scheduled tasks and knowledge management, giving legacy business systems a modern development layer.</li>
+                                <li><strong>Developed business-critical SQL reporting and ETL pipelines</strong>, including rebuilding key valuation reports for major gains in speed and accuracy.</li>
+                                <li><strong>Integrated external systems via REST and SOAP APIs</strong>, connecting the ERP with third-party platforms.</li>
+                                <li><strong>Introduced agentic development tooling</strong> so colleagues across the business could keep contributing to the platform.</li>
+                            </ul>
+                        </div>
+                        <div class="position">
+                            <div class="pos-head">
+                                <span class="pos-title">Quotation Administrator</span>
+                                <span class="dates">Mar 2019 – Sep 2023</span>
+                            </div>
+                            <ul>
+                                <li>Worked with customers and suppliers to fulfil specialist product requirements for international research projects: quotations, product sourcing, and resolving technical and commercial queries.</li>
+                                <li>Increasingly used Excel, SQL and scripting to automate internal processes and reporting, which led to a move into a full-time data engineering role.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="org">
+                        <div class="org-head">
+                            <span class="org-name">Microsearch Laboratories</span>
+                            <span class="org-meta">Halifax, West Yorkshire</span>
+                        </div>
+                        <div class="position">
+                            <div class="pos-head">
+                                <span class="pos-title">Nutritional Analyst</span>
+                                <span class="dates">Sep 2011 – Aug 2015</span>
+                            </div>
+                            <ul>
+                                <li>Conducted fatty acid composition analysis using gas chromatography, ensuring precision and accuracy in laboratory testing.</li>
+                                <li>Processed complex laboratory datasets, building strong data handling and analytical skills.</li>
+                                <li>Maintained rigorous organisational standards and quality control protocols across all analytical procedures.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section>
+                <p class="label">Education</p>
+                <div class="edu">
+                    <div class="edu-item">
+                        <div class="pos-head">
+                            <h3>MSc Computer Science</h3>
+                            <span class="dates">Jan 2022 – Jan 2025</span>
+                        </div>
+                        <p class="edu-sub">University of Bath · Distance learning <span class="grade">Merit · 74.2%</span></p>
+                        <p><strong>Projects:</strong> hierarchical audio classification system; CNN-based facial age and gender prediction; feedforward neural network from scratch in NumPy.</p>
+                        <p><strong>Coursework:</strong> Python, Java, SQL, Haskell, C, machine learning, data structures, algorithms, software engineering.</p>
+                    </div>
+                    <div class="edu-item">
+                        <div class="pos-head">
+                            <h3>BSc (Hons) Human Biology</h3>
+                            <span class="dates">Sep 2015 – Jun 2018</span>
+                        </div>
+                        <p class="edu-sub">Loughborough University <span class="grade">First Class · 74.8%</span></p>
+                        <p>Statistical analysis and data visualisation for biological research using SPSS and Excel; research projects building critical thinking and presentation skills. Member of the student road cycling club.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
-
-
-    <div class="section">
-        <h2>Hobbies and Interests</h2>
-        <div class="hobbies">
-            <span>🚴 Cycling</span>
-            <span>🏃 Running</span>
-            <span>🧗 Bouldering</span>
-            <span>🎵 Music Technology</span>
-            <span>📚 Reading</span>
-            <span>
-                🎹 <a href="https://lodoseq.com/" target="_blank" rel="noopener noreferrer">
-                    Lodo
-                </a>
-            </span>
-        </div>
-    </div>
-
 </div>
 
-</body>
-</html>
+<footer>Updated November 2026</footer>
 
 <script>
-    // Show only if NOT on your GitHub Pages domain
     if (window.location.hostname !== "reece4000.github.io") {
         document.getElementById("cv-latest-link").style.display = "block";
     }
 </script>
+</body>
+</html>
